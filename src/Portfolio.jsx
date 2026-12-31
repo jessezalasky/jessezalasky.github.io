@@ -129,7 +129,7 @@ const gridProjects = projects.filter((p) => !p.wide);
 
 export default function PortfolioConcept() {
   const emailSamples = [
-    { title: "Yearly Birthday Email", image: "/email2.webp" },
+    { title: "Yearly Birthday Email", image: "/email33.webp" },
     { title: "New Loyalty Launch Email", image: "/email22.webp" },
     { title: "$5 Monday Email", image: "/email.webp" }
   ];
