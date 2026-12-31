@@ -246,7 +246,13 @@ export default function PortfolioConcept() {
               {raleys.samples.map((sample, i) => (
                 <div key={sample.title} className="flex flex-col bg-white text-stone-900">
                   {sample.image ? (
-                    <img src={sample.image} alt={`${sample.title} sample`} className="w-full h-auto" />
+                    <div className="h-48 w-full overflow-hidden bg-stone-100">
+                      <img
+                        src={sample.image}
+                        alt={`${sample.title} sample`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
                   ) : (
                     <div className="h-48 bg-stone-100 text-stone-500 flex items-center justify-center">{sample.title}</div>
                   )}
