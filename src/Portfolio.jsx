@@ -15,7 +15,7 @@ const projects = [
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
       { title: "Email", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
-      { title: "Radio", cta: "Hear a Sample"},
+      { title: "Radio", previewAudio: "/radio-sample.mp3", cta: "Hear a Sample" },
       { title: "Landing Pages" }
     ]
   },
@@ -193,6 +193,7 @@ export default function PortfolioConcept() {
             </span>
             <p className="text-stone-600">Seattle, open to remote</p>
           </div>
+        
 
           <h1 className="text-6xl md:text-8xl font-bold mb-12 leading-tight">
             I write copy that<br />{' '}
@@ -557,10 +558,7 @@ export default function PortfolioConcept() {
               </button>
             </div>
             {/* Replace the src below with your actual audio file path */}
-            <audio controls className="w-full">
-              <source src="/radio-sample.mp3" type="audio/mpeg" />
-              Your browser does not support the audio element.
-            </audio>
+            <audio controls src={raleys.samples[1].previewAudio} className="w-full" />
           </div>
         </div>
       )}
