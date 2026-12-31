@@ -254,7 +254,7 @@ export default function PortfolioConcept() {
                   {sample.image ? (
                     <div className="h-48 w-full overflow-hidden bg-stone-100">
                       <img
-                        src={sample.image}
+                        src={sample.previewImage}
                         alt={`${sample.title} sample`}
                         className="w-full h-full object-cover object-top"
                       />
