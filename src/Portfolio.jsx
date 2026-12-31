@@ -12,8 +12,13 @@ const projects = [
     metrics: { boost: "52%", metric: "avg email open rate" },
     color: "from-red-500 to-pink-600",
     contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
-    sample: "Email, radio and signage",
-    wide: true
+    wide: true,
+    // Add `image`, `link` and `cta` to each sample when ready.
+    samples: [
+      { title: "Email" },
+      { title: "Radio" },
+      { title: "Landing Pages" }
+    ]
   },
   {
     title: "raleys.com Rebuild",
@@ -24,7 +29,8 @@ const projects = [
     contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
     sample: "New site screenshot",
     image: "/raleyssnip1.jpg",
-    link: "https://www.raleys.com/"
+    link: "https://www.raleys.com/",
+    cta: "See the New Site"
   },
   {
     title: "Bay Alarm",
@@ -35,7 +41,8 @@ const projects = [
     contributions: ["Content Strategy", "Landing Page Development", "Blog Writing", "50k+ Organic Clicks", "Help Center Development"],
     sample: "Landing page",
     image: "/bayalarmsnip1.jpg",
-    link: "https://www.bayalarm.com/support-center/"
+    link: "https://www.bayalarm.com/support-center/",
+    cta: "Check Out the Help Center"
   },
   {
     title: "Food City Mi Club",
@@ -46,7 +53,8 @@ const projects = [
     contributions: ["Campaign Concepting", "Bilingual Messaging", "Email Campaigns", "Style Guide Creation"],
     sample: "Launch creative",
     image: "/miclub1.jpg",
-    link: "https://www.mifoodcity.com/mi-club/offers-and-savings"
+    link: "https://www.mifoodcity.com/mi-club/offers-and-savings",
+    cta: "View Loyalty Program"
   },
   {
     title: "South Fork Instruments",
@@ -57,12 +65,13 @@ const projects = [
     sample: "White paper",
     image: "/southfork1.jpg",
     link: "/SFI-Tech-Brief-What-Makes-Foam-So-Difficult.pdf",
+    cta: "Read the Writing Sample"
   }
 ];
 const posts = [
   { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
   { label: "r/nfl team sub chart", image: "/nflnumbersdrift1.jpg", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
-  { label: "r/baseball preseason report", image: "/mlbprzn.jpg", stats: "1.2K upvotes | 470 comments", url: "https://www.reddit.com/r/baseball/comments/1s2mp00/i_tracked_data_for_every_mlb_team_subreddit_for/" }
+  { label: "r/baseball preseason report", image: "/mlbprzn1.jpg", stats: "1.2K upvotes | 470 comments", url: "https://www.reddit.com/r/baseball/comments/1s2mp00/i_tracked_data_for_every_mlb_team_subreddit_for/" }
 ];
 
 const stats = [
@@ -72,17 +81,20 @@ const stats = [
 ];
 
 // Not linked yet. Turn into an <a href="..."> when the sample is ready.
-const ReadSample = ({ href, className = "text-orange-600" }) => {
+const ReadSample = ({ href, label = "Read the Sample", className = "text-orange-600" }) => {
   const Tag = href ? "a" : "span";
   return (
     <Tag
       {...(href && { href, target: "_blank", rel: "noopener noreferrer" })}
       className={`inline-flex items-center gap-2 font-medium ${className}`}
     >
-      Read the Sample <ArrowRight size={18} />
+      {label} <ArrowRight size={18} />
     </Tag>
   );
 };
+
+const raleys = projects.find((p) => p.wide);
+const gridProjects = projects.filter((p) => !p.wide);
 
 export default function PortfolioConcept() {
   const [typedText, setTypedText] = useState('');
@@ -167,11 +179,52 @@ export default function PortfolioConcept() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-5xl md:text-6xl font-bold mb-16">Selected Work</h2>
 
+          {/* Raley's feature band */}
+          <div className={`bg-gradient-to-br ${raleys.color} text-white p-6 md:p-10 mb-12`}>
+            <div className="text-sm text-white/80 mb-2">{raleys.category}</div>
+            <h3 className="text-4xl font-bold mb-4">{raleys.title}</h3>
+            <p className="text-lg mb-6 max-w-3xl">{raleys.impact}</p>
+
+            <div className="flex flex-wrap gap-2 mb-8">
+              {raleys.contributions.map((contribution) => (
+                <span key={contribution} className="px-3 py-1 bg-white/15 text-sm font-medium">
+                  {contribution}
+                </span>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {raleys.samples.map((sample, i) => (
+                <div key={sample.title} className="flex flex-col bg-white text-stone-900">
+                  {sample.image ? (
+                    <img src={sample.image} alt={`${sample.title} sample`} className="w-full h-auto" />
+                  ) : (
+                    <div className="h-48 bg-stone-100 text-stone-500 flex items-center justify-center">{sample.title}</div>
+                  )}
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h4 className="text-2xl font-bold mb-4">{sample.title}</h4>
+                    <div className="mt-auto">
+                      {i === 0 && (
+                        <div className="flex items-baseline gap-3 mb-4">
+                          <div className={`text-5xl font-bold bg-gradient-to-r ${raleys.color} bg-clip-text text-transparent`}>
+                            {raleys.metrics.boost}
+                          </div>
+                          <div className="text-stone-600">{raleys.metrics.metric}</div>
+                        </div>
+                      )}
+                      <ReadSample href={sample.link} label={sample.cta} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+            {gridProjects.map((project, index) => (
               <article
                 key={project.title}
-                className={`flex flex-col bg-white border-2 border-stone-200 hover:border-orange-600 transition-all duration-300 overflow-hidden ${project.wide ? "lg:col-span-2" : ""}`}
+                className={`flex flex-col bg-white border-2 border-stone-200 hover:border-orange-600 transition-all duration-300 overflow-hidden`}
                 onMouseEnter={() => setIsHovered(index)}
                 onMouseLeave={() => setIsHovered(null)}
               >
@@ -203,7 +256,7 @@ export default function PortfolioConcept() {
                         <div className="text-stone-600">{project.metrics.metric}</div>
                       </div>
                     )}
-                    <ReadSample href={project.link} />
+                    <ReadSample href={project.link} label={project.cta} />
                   </div>
                 </div>
 
