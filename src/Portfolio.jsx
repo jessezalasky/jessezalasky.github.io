@@ -9,7 +9,7 @@ const projects = [
     title: "Raley's Campaigns",
     category: "Email, Radio & In-Store",
     impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
-    metrics: { boost: "52%", metric: "avg email open rate" },
+    metrics: {metric: "Developed, tested, & sent emails in Salesforce" },
     contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
