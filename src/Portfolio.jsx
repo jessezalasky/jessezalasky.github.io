@@ -129,9 +129,9 @@ const gridProjects = projects.filter((p) => !p.wide);
 
 export default function PortfolioConcept() {
   const emailSamples = [
-    { title: "Email 1", image: "/raleysemailbday.jpg" },
-    { title: "Email 2", image: "/email-2.webp" },
-    { title: "Email 3", image: "/email-3.webp" }
+    { title: "Yearly Birthday Email", image: "/email2.webp" },
+    { title: "New Loyalty Launch Email", image: "/email3.webp" },
+    { title: "$5 Monday Email", image: "/email.webp" }
   ];
   const [typedText, setTypedText] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
