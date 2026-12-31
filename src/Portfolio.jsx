@@ -15,7 +15,7 @@ const projects = [
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
       { title: "Email", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
-      { title: "Radio", previewAudio: "/radio-sample.mp3", cta: "Hear a Sample" },
+      { title: "Radio", previewAudio: "/raleys-radio-2.mp3", cta: "Hear a Sample" },
       { title: "Landing Pages" }
     ]
   },
