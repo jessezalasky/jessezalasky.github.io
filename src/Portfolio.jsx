@@ -6,13 +6,23 @@ const rotatingWords = ['sells', 'converts', 'resonates', 'connects', 'performs']
 // Add an `image` path to any project or post to replace its placeholder.
 const projects = [
   {
-    title: "Raley's Supermarkets",
-    category: "Grocery & Loyalty",
-    impact: "Led creative copy across six grocery brands in a $5B+ revenue portfolio. Managed email campaigns sent to 1M+ subscribers.",
+    title: "Raley's Campaigns",
+    category: "Email, Radio & In-Store",
+    impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
     metrics: { boost: "52%", metric: "avg email open rate" },
     color: "from-red-500 to-pink-600",
-    contributions: ["Email Campaigns", "Landing Page Development", "Radio Scripts ($250k)", "Brand Voice Development", "Push Notifications"],
-    sample: "Email screenshot"
+    contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
+    sample: "Email, radio and signage",
+    wide: true
+  },
+  {
+    title: "raleys.com Rebuild",
+    category: "Web Content",
+    impact: "Moved the site from WordPress to Bloomreach, organizing content and rebuilding landing pages.",
+    metrics: { boost: "500+", metric: "web pages migrated" },
+    color: "from-red-500 to-pink-600",
+    contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
+    sample: "New site screenshot"
   },
   {
     title: "Bay Alarm",
@@ -21,7 +31,9 @@ const projects = [
     metrics: { boost: "18%", metric: "reduction in support calls" },
     color: "from-blue-500 to-purple-600",
     contributions: ["Content Strategy", "Landing Page Development", "Blog Writing", "50k+ Organic Clicks", "Help Center Development"],
-    sample: "Landing page"
+    sample: "Landing page",
+    image: "/bayalarmsnip.png",
+    link: "https://www.bayalarm.com/support-center/"
   },
   {
     title: "Food City Mi Club",
@@ -30,23 +42,25 @@ const projects = [
     metrics: { boost: "40k", metric: "email sign-ups in one month" },
     color: "from-orange-500 to-red-600",
     contributions: ["Campaign Concepting", "Bilingual Messaging", "Email Campaigns", "Style Guide Creation"],
-    sample: "Launch creative"
+    sample: "Launch creative",
+    image: "/miclub.png",
+    link: "https://www.mifoodcity.com/mi-club/offers-and-savings"
   },
   {
-    title: "Better for Every Budget",
-    category: "Brand Campaign",
-    impact: "Concepted and named this inflation-fighting campaign positioning Raley's as the affordable choice.",
-    metrics: { boost: "5%", metric: "quarterly sales increase during the campaign" },
+    title: "South Fork Instruments",
+    category: "Industrial Engineering",
+    impact: "Wrote technical content, including white papers, landing pages, blogs, and paid ads.",
     color: "from-green-500 to-emerald-600",
-    contributions: ["Campaign Branding", "Cross-Channel Messaging", "Web Copy", "In-Store Signage"],
-    sample: "In-store signage"
+    contributions: ["Technical Writing", "White Papers", "Landing Pages", "Blogs", "Paid Ads"],
+    sample: "White paper",
+    image: "/southfork.png",
+    link: "/SFI-Tech-Brief-What-Makes-Foam-So-Difficult.pdf",
   }
 ];
-
 const posts = [
-  { label: "Username distribution chart", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
-  { label: "NFL team sub chart", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
-  { label: "r/nba 2025 chart", stats: "1.4K upvotes | 180+ comments", url: "https://www.reddit.com/r/nba/comments/1q5spri/rnba_in_2025_by_the_numbers_the_downvote_numbers/" }
+  { label: "Username distribution chart", image: "/usernamelength1.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
+  { label: "r/nfl team sub chart", image: "/nflnumbersdrift.png", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
+  { label: "r/baseball preseason report", image: "public\panic-index.jpg", stats: "1.2K upvotes | 470 comments", url: "https://www.reddit.com/r/baseball/comments/1s2mp00/i_tracked_data_for_every_mlb_team_subreddit_for/" }
 ];
 
 const stats = [
@@ -56,11 +70,17 @@ const stats = [
 ];
 
 // Not linked yet. Turn into an <a href="..."> when the sample is ready.
-const ReadSample = ({ className = "text-orange-600" }) => (
-  <span className={`inline-flex items-center gap-2 font-medium ${className}`}>
-    Read the Sample <ArrowRight size={18} />
-  </span>
-);
+const ReadSample = ({ href, className = "text-orange-600" }) => {
+  const Tag = href ? "a" : "span";
+  return (
+    <Tag
+      {...(href && { href, target: "_blank", rel: "noopener noreferrer" })}
+      className={`inline-flex items-center gap-2 font-medium ${className}`}
+    >
+      Read the Sample <ArrowRight size={18} />
+    </Tag>
+  );
+};
 
 export default function PortfolioConcept() {
   const [typedText, setTypedText] = useState('');
@@ -149,7 +169,7 @@ export default function PortfolioConcept() {
             {projects.map((project, index) => (
               <article
                 key={project.title}
-                className="flex flex-col bg-white border-2 border-stone-200 hover:border-orange-600 transition-all duration-300 overflow-hidden"
+                className={`flex flex-col bg-white border-2 border-stone-200 hover:border-orange-600 transition-all duration-300 overflow-hidden ${project.wide ? "lg:col-span-2" : ""}`}
                 onMouseEnter={() => setIsHovered(index)}
                 onMouseLeave={() => setIsHovered(null)}
               >
@@ -179,7 +199,7 @@ export default function PortfolioConcept() {
                       </div>
                       <div className="text-stone-600">{project.metrics.metric}</div>
                     </div>
-                    <ReadSample />
+                    <ReadSample href={project.link} />
                   </div>
                 </div>
 
