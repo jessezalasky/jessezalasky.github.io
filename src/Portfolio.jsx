@@ -21,16 +21,13 @@ const projects = [
     ]
   },
   {
-    title: "raleys.com Rebuild",
-    category: "Web Content",
-    impact: "Moved the site from WordPress to Bloomreach, organizing content and rebuilding landing pages.",
-    metrics: { boost: "500+", metric: "web pages migrated" },
+    title: "Penhall Construction",
+    category: "Internal Communications",
+    impact: "Wrote a monthly internal newsletter with Penhall's stakeholders.",
     color: "from-red-500 to-pink-600",
-    contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
-    sample: "New site screenshot",
-    image: "/raleyssnip1.jpg",
-    link: "https://www.raleys.com/",
-    cta: "See the New Site"
+    contributions: ["Internal Newsletter", "Stakeholder Collaboration"],
+    sample: "Newsletter sample",
+    cta: "Read an Issue"
   },
   {
     title: "Bay Alarm",
@@ -68,6 +65,20 @@ const projects = [
     cta: "Read the Writing Sample"
   }
 ];
+// Shown in the popup opened from the raleys.com strip.
+const rebuild = {
+  title: "raleys.com Rebuild",
+  category: "Web Content",
+  impact: "Moved the site from WordPress to Bloomreach, organizing content and rebuilding landing pages.",
+  metrics: { boost: "500+", metric: "web pages migrated" },
+  color: "from-red-500 to-pink-600",
+  contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
+  sample: "New site screenshot",
+  image: "/raleyssnip1.jpg",
+  link: "https://www.raleys.com/",
+  cta: "See the New Site"
+};
+
 const posts = [
   { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
   { label: "r/nfl team sub chart", image: "/nflnumbersdrift1.jpg", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
@@ -100,6 +111,18 @@ export default function PortfolioConcept() {
   const [typedText, setTypedText] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(null);
+  const [showRebuild, setShowRebuild] = useState(false);
+
+  useEffect(() => {
+    if (!showRebuild) return;
+    const onKey = (e) => e.key === 'Escape' && setShowRebuild(false);
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [showRebuild]);
 
   useEffect(() => {
     const word = rotatingWords[currentWordIndex];
@@ -180,7 +203,7 @@ export default function PortfolioConcept() {
           <h2 className="text-5xl md:text-6xl font-bold mb-16">Selected Work</h2>
 
           {/* Raley's feature band */}
-          <div className="bg-[#B43B3C] text-white p-6 md:p-10 mb-12">
+          <div className="bg-[#B43B3C] text-white p-6 md:p-10 mb-8">
             <div className="text-sm text-white/80 mb-2">{raleys.category}</div>
             <h3 className="text-4xl font-bold mb-4">{raleys.title}</h3>
             <p className="text-lg mb-6 max-w-3xl">{raleys.impact}</p>
@@ -206,7 +229,7 @@ export default function PortfolioConcept() {
                     <div className="mt-auto">
                       {i === 0 && (
                         <div className="flex items-baseline gap-3 mb-4">
-                          <div className="text-5xl font-bold text-[#B43B3C]"> 
+                          <div className="text-5xl font-bold text-[#B43B3C]">
                             {raleys.metrics.boost}
                           </div>
                           <div className="text-stone-600">{raleys.metrics.metric}</div>
@@ -219,6 +242,21 @@ export default function PortfolioConcept() {
               ))}
             </div>
           </div>
+
+          {/* raleys.com rebuild strip */}
+          <aside className="flex flex-wrap items-center justify-between gap-6 bg-stone-900 text-white border-l-8 border-[#B43B3C] p-8 mb-12">
+            <div>
+              <h3 className="text-3xl font-bold mb-1">Rebuilding raleys.com</h3>
+              <p className="text-lg text-stone-300">500+ pages moved from WordPress to Bloomreach.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowRebuild(true)}
+              className="bg-white text-stone-900 px-6 py-3 font-medium hover:bg-orange-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+            >
+              See My Role <ArrowRight size={18} />
+            </button>
+          </aside>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {gridProjects.map((project, index) => (
@@ -383,6 +421,41 @@ export default function PortfolioConcept() {
           </div>
         </div>
       </section>
+
+      {/* Rebuild popup */}
+      {showRebuild && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          onClick={() => setShowRebuild(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={rebuild.title}
+            className="bg-white text-stone-900 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img src={rebuild.image} alt={`${rebuild.title} sample`} className="w-full h-auto" />
+            <div className="p-8">
+              <h3 className="text-3xl font-bold mb-4">{rebuild.title}</h3>
+              <p className="text-lg text-stone-700 mb-6">{rebuild.impact}</p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {rebuild.contributions.map((contribution) => (
+                  <span key={contribution} className="px-3 py-1 bg-stone-100 text-stone-700 text-sm font-medium">
+                    {contribution}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <ReadSample href={rebuild.link} label={rebuild.cta} />
+                <button type="button" onClick={() => setShowRebuild(false)} className="font-medium text-stone-600 hover:text-stone-900">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer className="py-12 px-6 md:px-12 lg:px-24 bg-stone-950 text-stone-400 text-center">
         <p>© 2026 Jesse Zalasky</p>
