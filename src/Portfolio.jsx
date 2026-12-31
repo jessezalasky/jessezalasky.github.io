@@ -69,7 +69,7 @@ const projects = [
 ];
 // Write your raleys.com story here. Each block is one section of the popup.
 // Add as many paragraphs or sections as you like. `image` is optional.
-```javascript
+
 const rebuildPost = {
   title: "Rebuilding raleys.com",
   category: "Web Content",
@@ -105,7 +105,6 @@ const rebuildPost = {
     }
   ]
 };
-```
 
 const posts = [
   { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
