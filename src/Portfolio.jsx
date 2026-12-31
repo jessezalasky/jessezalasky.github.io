@@ -142,7 +142,7 @@ export default function PortfolioConcept() {
   const [showRadioPreview, setShowRadioPreview] = useState(false);
 
   useEffect(() => {
-    if (!showRebuild && !showEmailPreview) return;
+    if (!showRebuild && !showEmailPreview && !showRadioPreview) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setShowRebuild(false);
@@ -156,7 +156,7 @@ export default function PortfolioConcept() {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [showRebuild, showEmailPreview]);
+  }, [showRebuild, showEmailPreview, showRadioPreview]);
 
   useEffect(() => {
     const word = rotatingWords[currentWordIndex];
@@ -282,6 +282,14 @@ export default function PortfolioConcept() {
                           className="inline-flex items-center gap-2 font-medium text-orange-600"
                         >
                           {sample.cta || "Read the Sample"} <ArrowRight size={18} />
+                        </button>
+                      ) : i === 1 ? (
+                        <button
+                          type="button"
+                          onClick={() => setShowRadioPreview(true)}
+                          className="inline-flex items-center gap-2 font-medium text-orange-600"
+                        >
+                          {sample.cta || "Hear a Sample"} <ArrowRight size={18} />
                         </button>
                       ) : (
                         <ReadSample href={sample.link} label={sample.cta} />
@@ -516,6 +524,43 @@ export default function PortfolioConcept() {
                 className="block w-full max-w-[600px] h-auto"
               />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Radio sample preview */}
+      {showRadioPreview && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          onClick={() => setShowRadioPreview(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Raley's Radio Sample"
+            className="bg-white text-stone-900 max-w-2xl w-full p-6 md:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <div>
+                <div className="text-sm text-orange-600 font-medium uppercase tracking-wider mb-1">
+                  Raley's Campaigns
+                </div>
+                <h3 className="text-3xl font-bold">Radio Sample</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowRadioPreview(false)}
+                className="font-medium text-stone-600 hover:text-orange-600"
+              >
+                Close ✕
+              </button>
+            </div>
+            {/* Replace the src below with your actual audio file path */}
+            <audio controls className="w-full">
+              <source src="/radio-sample.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
           </div>
         </div>
       )}
