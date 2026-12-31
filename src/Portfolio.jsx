@@ -20,16 +20,7 @@ const projects = [
       { title: "Landing Pages" }
     ]
   },
-  {
-    title: "Penhall Construction",
-    category: "Internal Communications",
-    impact: "Wrote a monthly internal newsletter with Penhall's stakeholders.",
-    color: "from-red-500 to-pink-600",
-    contributions: ["Internal Newsletter", "Stakeholder Collaboration"],
-    sample: "Newsletter sample",
-    cta: "Read an Issue"
-  },
-  {
+    {
     title: "Bay Alarm",
     category: "Security Tech ($1B Company)",
     impact: "Led full-funnel content strategy. Wrote landing pages, SEO blogs, and Help Center copy.",
@@ -40,6 +31,17 @@ const projects = [
     image: "/bayalarmsnip1.jpg",
     link: "https://www.bayalarm.com/support-center/",
     cta: "Check Out the Help Center"
+  },
+  {
+    title: "Penhall Construction",
+    category: "Internal Communications",
+    impact: "Wrote a monthly internal newsletter with Penhall's stakeholders.",
+    color: "from-red-500 to-pink-600",
+    contributions: ["Internal Newsletter", "Stakeholder Collaboration"],
+    sample: "Newsletter sample",
+    image: "/penhallposter1.jpg",
+    link: "/EmployeeApp_Poster.pdf",
+    cta: "Read an Issue"
   },
   {
     title: "Food City Mi Club",
@@ -62,7 +64,7 @@ const projects = [
     sample: "White paper",
     image: "/southfork1.jpg",
     link: "/SFI-Tech-Brief-What-Makes-Foam-So-Difficult.pdf",
-    cta: "Read the Writing Sample"
+    cta: "Read the White Paper"
   }
 ];
 // Write your raleys.com story here. Each block is one section of the popup.
@@ -70,7 +72,6 @@ const projects = [
 const rebuildPost = {
   title: "Rebuilding raleys.com",
   category: "Web Content",
-  image: "/raleyssnip1.jpg",
   sections: [
     { heading: "The Project", paragraphs: ["Write here."] },
     { heading: "My Role", paragraphs: ["Write here."] },
