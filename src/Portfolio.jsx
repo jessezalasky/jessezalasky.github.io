@@ -193,12 +193,14 @@ export default function PortfolioConcept() {
                   </div>
 
                   <div className="mt-auto">
-                    <div className="flex items-baseline gap-3 mb-4">
-                      <div className={`text-5xl font-bold bg-gradient-to-r ${project.color} bg-clip-text text-transparent`}>
-                        {project.metrics.boost}
+                    {project.metrics && (
+                      <div className="flex items-baseline gap-3 mb-4">
+                        <div className={`text-5xl font-bold bg-gradient-to-r ${project.color} bg-clip-text text-transparent`}>
+                          {project.metrics.boost}
+                        </div>
+                        <div className="text-stone-600">{project.metrics.metric}</div>
                       </div>
-                      <div className="text-stone-600">{project.metrics.metric}</div>
-                    </div>
+                    )}
                     <ReadSample href={project.link} />
                   </div>
                 </div>
