@@ -65,18 +65,18 @@ const projects = [
     cta: "Read the Writing Sample"
   }
 ];
-// Shown in the popup opened from the raleys.com strip.
-const rebuild = {
-  title: "raleys.com Rebuild",
+// Write your raleys.com story here. Each block is one section of the popup.
+// Add as many paragraphs or sections as you like. `image` is optional.
+const rebuildPost = {
+  title: "Rebuilding raleys.com",
   category: "Web Content",
-  impact: "Moved the site from WordPress to Bloomreach, organizing content and rebuilding landing pages.",
-  metrics: { boost: "500+", metric: "web pages migrated" },
-  color: "from-red-500 to-pink-600",
-  contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
-  sample: "New site screenshot",
   image: "/raleyssnip1.jpg",
-  link: "https://www.raleys.com/",
-  cta: "See the New Site"
+  sections: [
+    { heading: "The Project", paragraphs: ["Write here."] },
+    { heading: "My Role", paragraphs: ["Write here."] },
+    { heading: "How I Did It", paragraphs: ["Write here."] },
+    { heading: "The Result", paragraphs: ["Write here."] }
+  ]
 };
 
 const posts = [
@@ -431,28 +431,33 @@ export default function PortfolioConcept() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={rebuild.title}
-            className="bg-white text-stone-900 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            aria-label={rebuildPost.title}
+            className="bg-white text-stone-900 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <img src={rebuild.image} alt={`${rebuild.title} sample`} className="w-full h-auto" />
-            <div className="p-8">
-              <h3 className="text-3xl font-bold mb-4">{rebuild.title}</h3>
-              <p className="text-lg text-stone-700 mb-6">{rebuild.impact}</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {rebuild.contributions.map((contribution) => (
-                  <span key={contribution} className="px-3 py-1 bg-stone-100 text-stone-700 text-sm font-medium">
-                    {contribution}
-                  </span>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <ReadSample href={rebuild.link} label={rebuild.cta} />
-                <button type="button" onClick={() => setShowRebuild(false)} className="font-medium text-stone-600 hover:text-stone-900">
-                  Close
-                </button>
-              </div>
+            <div className="sticky top-0 bg-white border-b border-stone-200 flex justify-end px-6 py-3">
+              <button type="button" onClick={() => setShowRebuild(false)} className="font-medium text-stone-600 hover:text-orange-600">
+                Close ✕
+              </button>
             </div>
+
+            <article className="px-6 md:px-12 py-10">
+              <div className="text-sm text-orange-600 font-medium uppercase tracking-wider mb-3">{rebuildPost.category}</div>
+              <h3 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">{rebuildPost.title}</h3>
+              {rebuildPost.image && (
+                <img src={rebuildPost.image} alt="raleys.com screenshot" className="w-full h-auto mb-10" />
+              )}
+
+              {rebuildPost.sections.map((section) => (
+                <section key={section.heading} className="mb-10">
+                  <h4 className="text-2xl font-bold mb-4">{section.heading}</h4>
+                  {section.paragraphs.map((text, i) => (
+                    <p key={i} className="text-lg text-stone-700 leading-relaxed mb-4">{text}</p>
+                  ))}
+                  {section.image && <img src={section.image} alt={section.heading} className="w-full h-auto mt-4" />}
+                </section>
+              ))}
+            </article>
           </div>
         </div>
       )}
