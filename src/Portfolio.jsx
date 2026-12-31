@@ -14,7 +14,7 @@ const projects = [
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
       { title: "Email", description: "Wrote subject lines and email body copy. Developed, tested, & sent emails in Salesforce.", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
-      { title: "Radio", description: "Wrote scripts, directed voice talented, trafficked final audio files to paid ad partners.", previewAudio: "/raleys-radio-2.mp3", cta: "Hear a Sample" },
+      { title: "Radio", description: "Wrote scripts, directed voice talent, and trafficked final audio files to paid ad partners.", previewAudio: "/raleys-radio-2.mp3", previewImage: "/sound.jpg", cta: "Hear a Sample" },
       { title: "Landing Pages" }
     ]
   },
