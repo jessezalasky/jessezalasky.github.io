@@ -14,7 +14,7 @@ const projects = [
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
-      { title: "Email" },
+      { title: "Email", image: "/email.webp", cta: "Read the Sample" },
       { title: "Radio" },
       { title: "Landing Pages" }
     ]
@@ -132,17 +132,23 @@ export default function PortfolioConcept() {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(null);
   const [showRebuild, setShowRebuild] = useState(false);
+  const [showEmailPreview, setShowEmailPreview] = useState(false);
 
   useEffect(() => {
-    if (!showRebuild) return;
-    const onKey = (e) => e.key === 'Escape' && setShowRebuild(false);
+    if (!showRebuild && !showEmailPreview) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setShowRebuild(false);
+        setShowEmailPreview(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [showRebuild]);
+  }, [showRebuild, showEmailPreview]);
 
   useEffect(() => {
     const word = rotatingWords[currentWordIndex];
@@ -255,7 +261,17 @@ export default function PortfolioConcept() {
                           <div className="text-stone-600">{raleys.metrics.metric}</div>
                         </div>
                       )}
-                      <ReadSample href={sample.link} label={sample.cta} />
+                      {i === 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => setShowEmailPreview(true)}
+                          className="inline-flex items-center gap-2 font-medium text-orange-600"
+                        >
+                          {sample.cta || "Read the Sample"} <ArrowRight size={18} />
+                        </button>
+                      ) : (
+                        <ReadSample href={sample.link} label={sample.cta} />
+                      )}
                     </div>
                   </div>
                 </div>
@@ -440,6 +456,38 @@ export default function PortfolioConcept() {
           </div>
         </div>
       </section>
+
+      {/* Email sample preview */}
+      {showEmailPreview && (
+        <div className="fixed inset-0 z-50 bg-stone-100 overflow-y-auto">
+          <div className="max-w-5xl mx-auto px-6 py-8 md:px-10">
+            <div className="flex items-center justify-between gap-4 mb-8">
+              <div>
+                <div className="text-sm text-orange-600 font-medium uppercase tracking-wider mb-2">
+                  Raley's Campaigns
+                </div>
+                <h1 className="text-3xl md:text-4xl font-bold text-stone-900">
+                  Weekly Ad Email
+                </h1>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowEmailPreview(false)}
+                className="shrink-0 font-medium text-stone-600 hover:text-orange-600"
+              >
+                ← Back to Portfolio
+              </button>
+            </div>
+            <div className="flex justify-center bg-white p-4 md:p-8 shadow-sm">
+              <img
+                src="/email.webp"
+                alt="Raley's weekly promotional email featuring Monday $5 deals"
+                className="block w-full max-w-[600px] h-auto"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Rebuild popup */}
       {showRebuild && (
