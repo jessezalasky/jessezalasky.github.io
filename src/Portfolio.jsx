@@ -174,7 +174,7 @@ export default function PortfolioConcept() {
                 onMouseLeave={() => setIsHovered(null)}
               >
                 {project.image ? (
-                  <img src={project.image} alt={`${project.title} sample`} className="w-full h-64 object-cover object-top" />
+                  <img src={project.image} alt={`${project.title} sample`} className="w-full h-auto" />
                 ) : (
                   <div className="h-64 bg-stone-100 text-stone-500 flex items-center justify-center">{project.sample}</div>
                 )}
