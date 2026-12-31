@@ -53,7 +53,7 @@ const projects = [
     color: "from-green-500 to-emerald-600",
     contributions: ["Technical Writing", "White Papers", "Landing Pages", "Blogs", "Paid Ads"],
     sample: "White paper",
-    image: "/southfork.png",
+    image: "/southfork1.png",
     link: "/SFI-Tech-Brief-What-Makes-Foam-So-Difficult.pdf",
   }
 ];
