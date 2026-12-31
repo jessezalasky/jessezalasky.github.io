@@ -128,11 +128,17 @@ const raleys = projects.find((p) => p.wide);
 const gridProjects = projects.filter((p) => !p.wide);
 
 export default function PortfolioConcept() {
+  const emailSamples = [
+    { title: "Email 1", image: "/raleysemailbday.jpg" },
+    { title: "Email 2", image: "/email-2.webp" },
+    { title: "Email 3", image: "/email-3.webp" }
+  ];
   const [typedText, setTypedText] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(null);
   const [showRebuild, setShowRebuild] = useState(false);
   const [showEmailPreview, setShowEmailPreview] = useState(false);
+  const [selectedEmail, setSelectedEmail] = useState(0);
 
   useEffect(() => {
     if (!showRebuild && !showEmailPreview) return;
@@ -248,7 +254,7 @@ export default function PortfolioConcept() {
                   {sample.image ? (
                     <div className="h-48 w-full overflow-hidden bg-stone-100">
                       <img
-                        src={sample.previewImage}
+                        src={sample.image}
                         alt={`${sample.title} sample`}
                         className="w-full h-full object-cover object-top"
                       />
@@ -473,7 +479,7 @@ export default function PortfolioConcept() {
                   Raley's Campaigns
                 </div>
                 <h1 className="text-3xl md:text-4xl font-bold text-stone-900">
-                  Weekly Ad Email
+                  {emailSamples[selectedEmail].title}
                 </h1>
               </div>
               <button
@@ -484,10 +490,27 @@ export default function PortfolioConcept() {
                 ← Back to Portfolio
               </button>
             </div>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {emailSamples.map((email, index) => (
+                <button
+                  key={email.title}
+                  type="button"
+                  onClick={() => setSelectedEmail(index)}
+                  className={`px-5 py-3 font-medium transition-colors ${
+                    selectedEmail === index
+                      ? "bg-stone-900 text-white"
+                      : "bg-white text-stone-600 hover:bg-stone-200"
+                  }`}
+                  aria-pressed={selectedEmail === index}
+                >
+                  {email.title}
+                </button>
+              ))}
+            </div>
             <div className="flex justify-center bg-white p-4 md:p-8 shadow-sm">
               <img
-                src="/email.webp"
-                alt="Raley's weekly promotional email featuring Monday $5 deals"
+                src={emailSamples[selectedEmail].image}
+                alt={`Raley's ${emailSamples[selectedEmail].title}`}
                 className="block w-full max-w-[600px] h-auto"
               />
             </div>
