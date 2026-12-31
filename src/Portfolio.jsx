@@ -69,16 +69,43 @@ const projects = [
 ];
 // Write your raleys.com story here. Each block is one section of the popup.
 // Add as many paragraphs or sections as you like. `image` is optional.
+```javascript
 const rebuildPost = {
   title: "Rebuilding raleys.com",
   category: "Web Content",
   sections: [
-    { heading: "The Project", paragraphs: ["Write here."] },
-    { heading: "My Role", paragraphs: ["Write here."] },
-    { heading: "How I Did It", paragraphs: ["Write here."] },
-    { heading: "The Result", paragraphs: ["Write here."] }
+    {
+      heading: "The Project",
+      paragraphs: [
+        "As part of a complete redesign of raleys.com, Raley's was moving its ecommerce experience from a third-party platform to an internally managed solution. That meant more than a new website. It was an opportunity to rethink how the company's content was organized, presented, and maintained.",
+        "The existing site had more than 500 pages, many of which were outdated, underperforming in search, or organized without a consistent content hierarchy. The goal was to audit the entire site, identify what was worth keeping, improve what needed work, and build a more intentional content experience from the ground up."
+      ]
+    },
+    {
+      heading: "My Role",
+      paragraphs: [
+        "I owned the content migration from beginning to end, serving as the primary point person for auditing, organizing, optimizing, and rebuilding the site's content in Bloomreach CMS.",
+        "Beyond transferring pages, I developed the new sitemap and content structure, worked with marketing leadership and department heads to identify business-critical content, and collaborated with internal teams to make sure the new experience supported both customer needs and business priorities."
+      ]
+    },
+    {
+      heading: "The Approach",
+      paragraphs: [
+        "I started with a comprehensive audit of the existing website, using spreadsheets to catalog more than 500 pages and evaluate their performance, relevance, and business value. For SEO-driven content, I established performance thresholds based on search rankings and organic traffic. I also worked directly with marketing leadership and department heads to identify important business pages that might not have performed well in search but still needed a place in the new experience.",
+        "From there, I determined which pages to retain, rewrite, consolidate, or remove, while identifying opportunities for entirely new content. I developed a new sitemap, restructured landing pages, refreshed copy, and addressed longstanding content issues like missing metadata, missing image alt text, outdated information, and broken links.",
+        "Once the content strategy and structure were established, I rebuilt the pages in Bloomreach, working through each one systematically and managing the project through Adobe Workfront. I also handled content QA to ensure pages were accurate, consistent, accessible, and ready for launch."
+      ]
+    },
+    {
+      heading: "The Result",
+      paragraphs: [
+        "The redesigned raleys.com launched successfully, with a significantly more organized and intentional content experience. The new site improved navigation and usability for customers while making content management more consistent and efficient behind the scenes.",
+        "Just as importantly, bringing ecommerce operations in-house gave Raley's greater control over promotions, product launches, creative, and the overall customer experience. My work helped establish the content structure and processes needed to support that transition, making future updates easier to manage and ensuring new content had a clear purpose rather than simply being added to the site."
+      ]
+    }
   ]
 };
+```
 
 const posts = [
   { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
