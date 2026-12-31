@@ -9,13 +9,12 @@ const projects = [
     title: "Raley's Campaigns",
     category: "Email, Radio & In-Store",
     impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
-    metrics: {metric: "Developed, tested, & sent emails in Salesforce" },
     contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
-      { title: "Email", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
-      { title: "Radio", previewAudio: "/raleys-radio-2.mp3", cta: "Hear a Sample" },
+      { title: "Email", description: "Wrote subject lines and email body copy. Developed, tested, & sent emails in Salesforce.", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
+      { title: "Radio", description: "Wrote scripts, directed voice talented, trafficked final audio files to paid ad partners.", previewAudio: "/raleys-radio-2.mp3", cta: "Hear a Sample" },
       { title: "Landing Pages" }
     ]
   },
@@ -267,6 +266,11 @@ export default function PortfolioConcept() {
                   )}
                   <div className="p-6 flex-1 flex flex-col">
                     <h4 className="text-2xl font-bold mb-4">{sample.title}</h4>
+                    {sample.description && (
+                      <p className="text-sm text-stone-600 leading-relaxed mb-4">
+                        {sample.description}
+                      </p>
+                    )}
                     <div className="mt-auto">
                       {i === 0 && (
                         <div className="flex items-baseline gap-3 mb-4">
