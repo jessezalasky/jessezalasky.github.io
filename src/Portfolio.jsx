@@ -15,7 +15,7 @@ const projects = [
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
       { title: "Email", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
-      { title: "Radio" },
+      { title: "Radio", cta: "Hear a Sample"},
       { title: "Landing Pages" }
     ]
   },
@@ -139,6 +139,7 @@ export default function PortfolioConcept() {
   const [showRebuild, setShowRebuild] = useState(false);
   const [showEmailPreview, setShowEmailPreview] = useState(false);
   const [selectedEmail, setSelectedEmail] = useState(0);
+  const [showRadioPreview, setShowRadioPreview] = useState(false);
 
   useEffect(() => {
     if (!showRebuild && !showEmailPreview) return;
@@ -146,6 +147,7 @@ export default function PortfolioConcept() {
       if (e.key === 'Escape') {
         setShowRebuild(false);
         setShowEmailPreview(false);
+        setShowRadioPreview(false);
       }
     };
     window.addEventListener('keydown', onKey);
