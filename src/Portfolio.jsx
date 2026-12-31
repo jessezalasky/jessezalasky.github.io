@@ -373,7 +373,7 @@ export default function PortfolioConcept() {
                 </div>
                 <h3 className="text-4xl md:text-5xl font-bold mb-4">DownvoteDB</h3>
                 <p className="text-xl md:text-2xl text-white/90 leading-relaxed mb-6">
-                I conceptualized and built a Reddit analytics platform that automatically collects and analyzes activity across 125+ subreddits every 24 hours. Using Claude as my AI development partner, I translated an idea into a fully functional data-driven product, directing the development process from database architecture to frontend design.
+                I built a Reddit analytics platform that automatically collects and analyzes activity across 125+ subreddits every 24 hours. Using Claude as my AI development partner, I translated an idea into a fully functional data-driven product, directing the development process from database architecture to frontend design.
                 </p>
                 <div className="flex items-center gap-3 font-medium">
                   <span>See the Stats</span>
