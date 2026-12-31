@@ -272,7 +272,7 @@ export default function PortfolioConcept() {
                       </p>
                     )}
                     <div className="mt-auto">
-                      {i === 0 && (
+                      {i === 0 && raleys.metrics?.boost && (
                         <div className="flex items-baseline gap-3 mb-4">
                           <div className="text-5xl font-bold text-[#B43B3C]">
                             {raleys.metrics.boost}
