@@ -22,7 +22,9 @@ const projects = [
     metrics: { boost: "500+", metric: "web pages migrated" },
     color: "from-red-500 to-pink-600",
     contributions: ["Content Migration", "Landing Pages", "Web Copy", "Bloomreach"],
-    sample: "New site screenshot"
+    sample: "New site screenshot",
+    image: "/raleyssnip1.jpg",
+    link: "https://www.raleys.com/"
   },
   {
     title: "Bay Alarm",
@@ -32,7 +34,7 @@ const projects = [
     color: "from-blue-500 to-purple-600",
     contributions: ["Content Strategy", "Landing Page Development", "Blog Writing", "50k+ Organic Clicks", "Help Center Development"],
     sample: "Landing page",
-    image: "/bayalarmsnip.png",
+    image: "/bayalarmsnip1.jpg",
     link: "https://www.bayalarm.com/support-center/"
   },
   {
@@ -43,7 +45,7 @@ const projects = [
     color: "from-orange-500 to-red-600",
     contributions: ["Campaign Concepting", "Bilingual Messaging", "Email Campaigns", "Style Guide Creation"],
     sample: "Launch creative",
-    image: "/miclub.png",
+    image: "/miclub1.jpg",
     link: "https://www.mifoodcity.com/mi-club/offers-and-savings"
   },
   {
@@ -58,9 +60,9 @@ const projects = [
   }
 ];
 const posts = [
-  { label: "Username distribution chart", image: "/usernamelength1.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
-  { label: "r/nfl team sub chart", image: "/nflnumbersdrift.png", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
-  { label: "r/baseball preseason report", image: "/panic-index.jpg", stats: "1.2K upvotes | 470 comments", url: "https://www.reddit.com/r/baseball/comments/1s2mp00/i_tracked_data_for_every_mlb_team_subreddit_for/" }
+  { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
+  { label: "r/nfl team sub chart", image: "/nflnumbersdrift1.jpg", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
+  { label: "r/baseball preseason report", image: "/mlbprzn.jpg", stats: "1.2K upvotes | 470 comments", url: "https://www.reddit.com/r/baseball/comments/1s2mp00/i_tracked_data_for_every_mlb_team_subreddit_for/" }
 ];
 
 const stats = [
