@@ -180,7 +180,7 @@ export default function PortfolioConcept() {
           <h2 className="text-5xl md:text-6xl font-bold mb-16">Selected Work</h2>
 
           {/* Raley's feature band */}
-          <div className={`bg-gradient-to-br ${raleys.color} text-white p-6 md:p-10 mb-12`}>
+          <div className="bg-[#B43B3C] text-white p-6 md:p-10 mb-12">
             <div className="text-sm text-white/80 mb-2">{raleys.category}</div>
             <h3 className="text-4xl font-bold mb-4">{raleys.title}</h3>
             <p className="text-lg mb-6 max-w-3xl">{raleys.impact}</p>
@@ -206,7 +206,7 @@ export default function PortfolioConcept() {
                     <div className="mt-auto">
                       {i === 0 && (
                         <div className="flex items-baseline gap-3 mb-4">
-                          <div className={`text-5xl font-bold bg-gradient-to-r ${raleys.color} bg-clip-text text-transparent`}>
+                          <div className="text-5xl font-bold text-[#B43B3C]"> 
                             {raleys.metrics.boost}
                           </div>
                           <div className="text-stone-600">{raleys.metrics.metric}</div>
