@@ -437,7 +437,7 @@ export default function PortfolioConcept() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 px-6 md:px-12 lg:px-16 bg-stone-900 text-white border-t border-white/10">
+      <section className="py-32 px-6 md:px-12 lg:px-24 bg-gradient-to-br from-orange-500 to-pink-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-12 max-w-2xl mx-auto leading-tight">
             Let's talk about what my words can do for you.
