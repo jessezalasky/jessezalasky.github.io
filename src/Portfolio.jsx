@@ -7,7 +7,7 @@ const rotatingWords = ['sells', 'converts', 'resonates', 'connects', 'performs']
 const projects = [
   {
     title: "Raley's Campaigns",
-    category: "Email, Radio & In-Store",
+    category: "Email, Radio & iOS + Andriod Apps",
     impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
     contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
     wide: true,
