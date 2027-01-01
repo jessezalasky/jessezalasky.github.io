@@ -325,13 +325,6 @@ export default function PortfolioConcept() {
                   <h3 className="text-3xl font-bold mb-4">{project.title}</h3>
                   <p className="text-lg text-stone-700 mb-6">{project.impact}</p>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.contributions.map((contribution) => (
-                      <span key={contribution} className="px-3 py-1 bg-stone-100 text-stone-700 text-sm font-medium">
-                        {contribution}
-                      </span>
-                    ))}
-                  </div>
 
                   <div className="mt-auto">
                     {project.metrics && (
