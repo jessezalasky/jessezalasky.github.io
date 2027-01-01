@@ -419,7 +419,7 @@ export default function PortfolioConcept() {
               href="https://www.linkedin.com/in/jesse-zalasky/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-orange-600 text-white px-8 py-4 font-medium hover:bg-orange-700 transition-all duration-300 flex items-center gap-2 min-w-[200px] justify-center"
+              className="bg-white text-stone-900 px-6 py-3 font-medium hover:bg-orange-600 hover:text-white transition-all duration-300 flex items-center gap-2"
             >
               Connect on LinkedIn
               <ArrowRight size={20} />
