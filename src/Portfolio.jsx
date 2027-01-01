@@ -13,9 +13,9 @@ const projects = [
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
-      { title: "Email", description: "Wrote subject lines and email body copy. Developed, tested, & sent emails in Salesforce.", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "Read the Sample" },
+      { title: "Email", description: "Wrote subject lines and email body copy. Developed, tested, & sent emails in Salesforce.", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "View Emails" },
       { title: "Radio", description: "Wrote scripts, directed voice talent, and trafficked final audio files to paid ad partners.", previewAudio: "/raleys-radio-2.mp3", previewImage: "/sound.jpg", cta: "Hear a Sample" },
-      { title: "Landing Pages" }
+      { title: "iOS & Andriod App", description: "Copywriter, app page developer, and UX designer.", previewImge: "/raleysapp.jpg", cta: "Check it Out" }
     ]
   },
     {
@@ -190,7 +190,7 @@ export default function PortfolioConcept() {
             <span className="text-orange-600 font-medium tracking-wider uppercase text-sm">
               Copywriter & Content Strategist
             </span>
-            <p className="text-stone-600">Seattle, open to remote</p>
+            <p className="text-stone-600">Seattle, WA</p>
           </div>
         
 
@@ -210,9 +210,6 @@ export default function PortfolioConcept() {
               Let's Talk!
               <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
             </a>
-            <a href="#work" className="font-medium hover:text-orange-600">See the Work</a>
-            {/* Link your resume here */}
-            <span className="font-medium">Résumé</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 pb-16 md:pb-0 border-t-2 border-stone-200">
