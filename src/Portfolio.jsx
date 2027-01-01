@@ -9,7 +9,6 @@ const projects = [
     title: "Raley's Campaigns",
     category: "Email, Radio & iOS + Andriod Apps",
     impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
-    contributions: ["Email Campaigns", "Radio Scripts ($250k)", "In-Store Graphics", "In-Store Audio", "Push Notifications"],
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
@@ -22,7 +21,6 @@ const projects = [
     title: "Bay Alarm",
     category: "Security Tech ($1B Company)",
     impact: "Led full-funnel content strategy. Wrote landing pages, SEO blogs, and Help Center copy.",    
-    contributions: ["Content Strategy", "Landing Page Development", "Blog Writing", "50k+ Organic Clicks", "Help Center Development"],
     sample: "Landing page",
     image: "/bayalarmsnip1.jpg",
     link: "https://www.bayalarm.com/support-center/",
@@ -32,7 +30,6 @@ const projects = [
     title: "Penhall Construction",
     category: "Internal Communications",
     impact: "Wrote a monthly internal newsletter with Penhall's stakeholders.",
-    contributions: ["Internal Newsletter", "Stakeholder Collaboration"],
     sample: "Newsletter sample",
     image: "/penhallposter1.jpg",
     link: "/EmployeeApp_Poster.pdf",
@@ -42,7 +39,6 @@ const projects = [
     title: "Food City Mi Club",
     category: "Loyalty Launch",
     impact: "Concepted 'Siempre Savings' tagline and wrote launch copy for bilingual loyalty program.",
-    contributions: ["Campaign Concepting", "Bilingual Messaging", "Email Campaigns", "Style Guide Creation"],
     sample: "Launch creative",
     image: "/miclub1.jpg",
     link: "https://www.mifoodcity.com/mi-club/offers-and-savings",
@@ -51,8 +47,7 @@ const projects = [
   {
     title: "South Fork Instruments",
     category: "Industrial Engineering",
-    impact: "Wrote technical content, including white papers, landing pages, blogs, and paid ads.",
-    contributions: ["Technical Writing", "White Papers", "Landing Pages", "Blogs", "Paid Ads"],
+    impact: "Wrote technical content, white papers, product pages, landing pages, blogs, and paid ads.",
     sample: "White paper",
     image: "/southfork1.jpg",
     link: "/SFI-Tech-Brief-What-Makes-Foam-So-Difficult.pdf",
