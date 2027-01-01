@@ -408,34 +408,6 @@ export default function PortfolioConcept() {
         </div>
       </section>
 
-      {/* More Writing */}
-      <section className="py-32 px-6 md:px-12 lg:px-24 bg-gradient-to-br from-orange-500 to-pink-600 text-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl md:text-6xl font-bold mb-16">More Writing</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div className="bg-white/10 p-8 border-2 border-white/20">
-              <h3 className="text-2xl font-bold mb-4">Food Puns</h3>
-              <div className="space-y-3 text-lg">
-                <p>Berry Demure, Berry Mindful</p>
-                <p>BBQ Girl in a BBQ World</p>
-                <p>Endive Had the Thyme of My Life</p>
-              </div>
-            </div>
-            {["Radio Script", "Blog Post"].map((title) => (
-              <div key={title} className="bg-white/10 p-8 border-2 border-white/20 flex flex-col justify-between gap-8">
-                <h3 className="text-2xl font-bold">{title}</h3>
-                <ReadSample className="text-white" />
-              </div>
-            ))}
-          </div>
-
-          <p className="text-lg text-orange-100">
-            Brand voice, email, content strategy, SEO, HTML/CSS, WordPress, Salesforce, Bloomreach, and HubSpot.
-          </p>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-32 px-6 md:px-12 lg:px-24 bg-gradient-to-br from-orange-500 to-pink-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
