@@ -234,13 +234,6 @@ export default function PortfolioConcept() {
             <h3 className="text-4xl font-bold mb-4">{raleys.title}</h3>
             <p className="text-lg mb-6 max-w-3xl">{raleys.impact}</p>
 
-            <div className="flex flex-wrap gap-2 mb-8">
-              {raleys.contributions.map((contribution) => (
-                <span key={contribution} className="px-3 py-1 bg-white/15 text-sm font-medium">
-                  {contribution}
-                </span>
-              ))}
-            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {raleys.samples.map((sample, i) => (
