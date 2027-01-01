@@ -426,9 +426,9 @@ export default function PortfolioConcept() {
             </a>
             <a
               href="mailto:jessezalasky@gmail.com"
-              className="border-2 border-white text-white px-8 py-4 font-medium hover:bg-white hover:text-stone-900 transition-all duration-300 min-w-[200px] justify-center flex items-center"
+              className="bg-white text-stone-900 px-6 py-3 font-medium hover:bg-orange-600 hover:text-white transition-all duration-300 flex items-center gap-2"
             >
-              Send Me an Email
+              Email Me
             </a>
           </div>
         </div>
