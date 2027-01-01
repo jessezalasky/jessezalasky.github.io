@@ -15,7 +15,7 @@ const projects = [
     samples: [
       { title: "Email", description: "Wrote subject lines and email body copy. Developed, tested, & sent emails in Salesforce.", image: "/email.webp", previewImage: "/raleysemailbday.jpg", cta: "View Emails" },
       { title: "Radio", description: "Wrote scripts, directed voice talent, and trafficked final audio files to paid ad partners.", previewAudio: "/raleys-radio-2.mp3", previewImage: "/sound.jpg", cta: "Hear a Sample" },
-      { title: "iOS & Andriod App", description: "Copywriter, app page developer, and UX designer.", previewImge: "/raleysapp.jpg", cta: "Check it Out" }
+      { title: "iOS & Andriod App", description: "Copywriter, app page developer, and UX designer.", previewImage: "/raleysapp.jpg", cta: "Check it Out" }
     ]
   },
     {
