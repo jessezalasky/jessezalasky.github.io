@@ -100,7 +100,6 @@ const appPost = {
       heading: "The Project",
       paragraphs: [
         "Raley's iOS and Android app needed to show shoppers what it could do for them, from tracking Something Extra points to catching weekly promotions. My work covered app landing pages, a new Something Extra dashboard and how-to videos.",
-        "Additional placeholder text describing the goals of the app landing page."
       ]
     },
     {
