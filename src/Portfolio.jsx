@@ -134,14 +134,16 @@ export default function PortfolioConcept() {
   const [showEmailPreview, setShowEmailPreview] = useState(false);
   const [selectedEmail, setSelectedEmail] = useState(0);
   const [showRadioPreview, setShowRadioPreview] = useState(false);
+  const [showAppPreview, setShowAppPreview] = useState(false);
 
   useEffect(() => {
-    if (!showRebuild && !showEmailPreview && !showRadioPreview) return;
+    if (!showRebuild && !showEmailPreview && !showRadioPreview && !showAppPreview) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setShowRebuild(false);
         setShowEmailPreview(false);
         setShowRadioPreview(false);
+        setShowAppPreview(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -150,7 +152,7 @@ export default function PortfolioConcept() {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [showRebuild, showEmailPreview, showRadioPreview]);
+  }, [showRebuild, showEmailPreview, showRadioPreview, showAppPreview]);
 
   useEffect(() => {
     const word = rotatingWords[currentWordIndex];
@@ -280,6 +282,14 @@ export default function PortfolioConcept() {
                           className="inline-flex items-center gap-2 font-medium text-orange-600"
                         >
                           {sample.cta || "Hear a Sample"} <ArrowRight size={18} />
+                        </button>
+                      ) : i === 2 ? (
+                        <button
+                          type="button"
+                          onClick={() => setShowAppPreview(true)}
+                          className="inline-flex items-center gap-2 font-medium text-orange-600"
+                        >
+                          {sample.cta || "Check it Out"} <ArrowRight size={18} />
                         </button>
                       ) : (
                         <ReadSample href={sample.link} label={sample.cta} />
@@ -478,6 +488,51 @@ export default function PortfolioConcept() {
                 alt={`Raley's ${emailSamples[selectedEmail].title}`}
                 className="block w-full max-w-[600px] h-auto"
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* iOS & Android app preview */}
+      {showAppPreview && (
+        <div className="fixed inset-0 z-50 bg-stone-100 overflow-y-auto">
+          <div className="max-w-6xl mx-auto px-6 py-8 md:px-10">
+            <div className="flex items-center justify-between gap-4 mb-8">
+              <div>
+                <div className="text-sm text-orange-600 font-medium uppercase tracking-wider mb-2">
+                  Raley's Campaigns
+                </div>
+                <h1 className="text-3xl md:text-4xl font-bold text-stone-900">
+                  iOS & Android App
+                </h1>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAppPreview(false)}
+                className="shrink-0 font-medium text-stone-600 hover:text-orange-600"
+              >
+                ← Back to Portfolio
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center bg-white p-6 md:p-10 shadow-sm">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-6">
+                  App Landing Page
+                </h2>
+                <p className="text-lg text-stone-700 leading-relaxed mb-4">
+                  Placeholder text for the Raley's iOS and Android app project. This section will describe the work, the goals of the landing page, and the role I played in bringing it to life.
+                </p>
+                <p className="text-lg text-stone-700 leading-relaxed">
+                  Additional placeholder text for project details, copywriting, and user experience.
+                </p>
+              </div>
+              <div>
+                <img
+                  src={raleys.samples[2].previewImage}
+                  alt="Raley's iOS and Android app landing page"
+                  className="block w-full h-auto"
+                />
+              </div>
             </div>
           </div>
         </div>
