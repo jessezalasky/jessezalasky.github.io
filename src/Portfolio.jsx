@@ -548,7 +548,7 @@ export default function PortfolioConcept() {
                 ← Back to Portfolio
               </button>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start bg-white p-6 md:p-10 shadow-sm">
+            <div className="bg-white p-6 md:p-10 shadow-sm">
               <article>
                 {appPost.sections.map((section) => (
                   <section key={section.heading} className="mb-10">
@@ -560,11 +560,6 @@ export default function PortfolioConcept() {
                 ))}
               </article>
               <div>
-                <img
-                  src={raleys.samples[2].previewImage}
-                  alt="Raley's iOS and Android app landing page"
-                  className="block w-full h-auto"
-                />
               </div>
             </div>
           </div>
