@@ -8,7 +8,7 @@ const projects = [
   {
     title: "Raley's Campaigns",
     category: "Email, Radio & iOS + Andriod Apps",
-    impact: "Ran email and radio from start to finish and managed in-store graphics and audio. Emails reached 1M+ subscribers.",
+    impact: "Ran email and radio from start to finish and managed email campaigns reaching 1M+ subscribers.",
     wide: true,
     // Add `image`, `link` and `cta` to each sample when ready.
     samples: [
