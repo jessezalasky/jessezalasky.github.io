@@ -93,6 +93,40 @@ const rebuildPost = {
   ]
 };
 
+const appPost = {
+  title: "iOS & Android App",
+  category: "Raley's Campaigns",
+  sections: [
+    {
+      heading: "The Project",
+      paragraphs: [
+        "Raley's iOS and Android app needed to show shoppers what it could do for them, from tracking Something Extra points to catching weekly promotions. My work covered app landing pages, a new Something Extra dashboard and how-to videos.",
+        "Additional placeholder text describing the goals of the app landing page."
+      ]
+    },
+    {
+      heading: "My Role",
+      paragraphs: [
+        "I built the app landing pages, wireframed the new Something Extra loyalty program dashboard and laid out its UX logic, and wrote the scripts for promotional videos."
+      ]
+    },
+    {
+      heading: "The Approach",
+      paragraphs: [
+        "In Bloomreach, I built new landing pages for the app based on the updated website sitemap I created. App content featured many of the same content landing page as the web, so optimized existing content and new landing page conent I wrote worked for both platforms.",
+        "For the loyalty dashboard, my idea was to make Something Extra feel as much like a game as possible. I wanted shoppers to have a reason to open the app, so I put their point progress up front and made it clear when weekly promotions were running. An explanation of how the program worked came further below the fold.",
+        "I also wrote how-to video scripts showing the best ways to use the new app. The videos were posted on Raley's website and social channels."
+      ]
+    },
+    {
+      heading: "The Result",
+      paragraphs: [
+        "The pages, dashboard wireframe, and videos gave shoppers a way to discover the app, learn how to use it and engage with their rewards."
+      ]
+    }
+  ]
+};
+
 const posts = [
   { label: "Username distribution chart", image: "/usernamelength11.jpg", stats: "2K upvotes | 400+ comments", url: "https://www.reddit.com/r/dataisbeautiful/comments/1u4bjua/oc_i_analyzed_11_million_reddit_usernames/" },
   { label: "r/nfl team sub chart", image: "/nflnumbersdrift1.jpg", stats: "600 upvotes | 250+ comments", url: "https://www.reddit.com/r/nfl/comments/1youvpg/how_much_do_nfl_team_subs_bleed_into_rnfl_i/" },
@@ -305,7 +339,7 @@ export default function PortfolioConcept() {
           <aside className="flex flex-wrap items-center justify-between gap-6 bg-stone-900 text-white border-l-8 border-[#B43B3C] p-8 mb-12">
             <div>
               <h3 className="text-3xl font-bold mb-1">Rebuilding raleys.com</h3>
-              <p className="text-lg text-stone-300">500+ pages moved from WordPress to Bloomreach.</p>
+              <p className="text-lg text-stone-300">Audited, organized, optimized, and rebuilt 500+ content pages.</p>
             </div>
             <button
               type="button"
@@ -514,18 +548,17 @@ export default function PortfolioConcept() {
                 ← Back to Portfolio
               </button>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center bg-white p-6 md:p-10 shadow-sm">
-              <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-stone-900 mb-6">
-                  App Landing Page
-                </h2>
-                <p className="text-lg text-stone-700 leading-relaxed mb-4">
-                  Placeholder text for the Raley's iOS and Android app project. This section will describe the work, the goals of the landing page, and the role I played in bringing it to life.
-                </p>
-                <p className="text-lg text-stone-700 leading-relaxed">
-                  Additional placeholder text for project details, copywriting, and user experience.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start bg-white p-6 md:p-10 shadow-sm">
+              <article>
+                {appPost.sections.map((section) => (
+                  <section key={section.heading} className="mb-10">
+                    <h2 className="text-2xl font-bold mb-4">{section.heading}</h2>
+                    {section.paragraphs.map((text, i) => (
+                      <p key={i} className="text-lg text-stone-700 leading-relaxed mb-4">{text}</p>
+                    ))}
+                  </section>
+                ))}
+              </article>
               <div>
                 <img
                   src={raleys.samples[2].previewImage}
